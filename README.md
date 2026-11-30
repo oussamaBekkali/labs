@@ -14,6 +14,7 @@ The following presentations are intended for GitHub Pages deployment:
 
 - [Lab 01 - Understand Laravel](https://oussamaBekkali.github.io/labs/lab-01-comprendre-laravel/presentation.html)
 - [Lab 02 - MVC Architecture](https://oussamaBekkali.github.io/labs/lab-02-architecture-mvc/presentation.html)
+- [Lab Mini MVC Framework](https://oussamaBekkali.github.io/labs/lab-mini-framework-mvc/presentation.html)
 - [Lab Agent](https://oussamaBekkali.github.io/labs/lab-agent/presentation.html)
 - [Lab JS Errors](https://oussamaBekkali.github.io/labs/lab-erreur-js/lab-erreur-js.html)
 - [Lab Git](https://oussamaBekkali.github.io/labs/lab-git/git.html)
@@ -32,6 +33,7 @@ The following presentations are intended for GitHub Pages deployment:
 | :--- | :--- | :--- | :--- |
 | **Lab 01** | Understand Laravel | Overview of the PHP framework: MVC architecture, Artisan commands, Eloquent ORM, Blade template engine, and ecosystem. | [Open Lab 01](./lab-01-comprendre-laravel/README.md) |
 | **Lab 02** | MVC Architecture | Detailed study of the Model-View-Controller pattern in Laravel, HTTP request flow, responsibility separation, and best practices. | [Open Lab 02](./lab-02-architecture-mvc/README.md) |
+| **Lab Mini Framework** | Build a Mini MVC Framework in PHP | Technical lab for building a PDO-based mini-framework and a Task, TaskStatus, and Developeur CRUD application. | [Open Lab](./lab-mini-framework-mvc/README.md) |
 | **Lab Hello World** | First Steps with Laravel | Project initialization, local server startup with `php artisan serve`, first route creation, and Blade view rendering. | [Open guide](./lab-laravel_helloWorld/laravel_hello_world_lab.md) |
 | **Lab Categories** | Model, Migration, and Display | Complete feature implementation: Eloquent `Category` model, SQL migration, related controller, and dynamic display. | [Open guide](./lab-laravel-afficher-la-liste-des-catégories/laravel_categories_lab.md) |
 
