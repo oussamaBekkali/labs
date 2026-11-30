@@ -8,10 +8,12 @@ author: oussama bekkali
 
 <!-- _class: lead -->
 
-# Découvrir les principes SOLID
+# Discover the SOLID Principles
 
-**Student:** [Name]  
-**Supervisor:** [Name]
+**Student:** Bekkali Oussama
+**Supervisor:** ES-SARRAJ Fouad
+
+<!-- This lab demonstrates how SOLID principles improve maintainable PHP design. -->
 
 ---
 
@@ -25,6 +27,8 @@ author: oussama bekkali
 4. Five demonstrations
 5. Implementation and demo
 
+<!-- This outline shows the journey from project context to executable principles. -->
+
 ---
 
 ## Introduction & technical stack
@@ -35,6 +39,8 @@ author: oussama bekkali
 - **No dependencies** — runs without Composer packages.
 
 > Domain objects are educational simulations, not application code.
+
+<!-- This stack keeps each SOLID example simple, local, and dependency-free. -->
 
 ---
 
@@ -52,6 +58,8 @@ author: oussama bekkali
 
 SOLID is guidance, not an abstraction mandate.
 
+<!-- Each principle addresses a different risk in software design or evolution. -->
+
 ---
 
 ## Problem and need
@@ -60,6 +68,8 @@ SOLID is guidance, not an abstraction mandate.
 - Storage changes should not affect request handling or task rules.
 - New task exports should not require rewriting stable reporting.
 - Project context: `Developer`, `Task`, `TaskStatus`.
+<!--
+The project needs clear boundaries so task requirements can evolve independently. -->
 
 <!-- Placeholder: architecture diagram for HTTP -> business rules -> persistence -->
 
@@ -75,6 +85,8 @@ echo $presenter->render($counts);
 ```
 
 - Status counting and report formatting are separate.
+
+<!-- SRP gives each class one main reason to change. -->
 
 <!-- Placeholder: screenshot of SRP output -->
 
@@ -92,6 +104,8 @@ interface TaskExporter
 - JSON and CSV implement the same contract.
 - Add CSV behavior without rewriting `TaskReportService`.
 
+<!-- OCP allows new export formats by extension rather than modification of stable code. -->
+
 <!-- Placeholder: exporter diagram -->
 
 ---
@@ -103,6 +117,8 @@ interface TaskExporter
 - Array and JSON collections implement `TaskCollection`.
 - `TaskListPrinter` uses either implementation.
 - Both return the same task shape and behavior.
+
+<!-- LSP ensures that replacing a collection does not surprise the caller. -->
 
 <!-- Placeholder: code or diagram for collection substitution -->
 
@@ -120,6 +136,8 @@ interface TaskReader
 - Reading is separate from saving and deleting.
 - A read-only dashboard depends only on `TaskReader`.
 
+<!-- ISP prevents clients from depending on operations they never use. -->
+
 ---
 
 <!-- _class: light -->
@@ -129,6 +147,8 @@ interface TaskReader
 - `TaskStatusReport` depends on `TaskReader`.
 - Array and JSON-string adapters implement the contract.
 - Report logic remains unchanged when sources vary.
+
+<!-- DIP makes high-level report logic independent of concrete data sources. -->
 
 <!-- Placeholder: diagram of report -> TaskReader <- adapters -->
 
@@ -148,6 +168,8 @@ php .\DIP\exemple.php
 
 Validate with `php -l` for each PHP file.
 
+<!-- Run these commands from `lab-solid` to validate the environment and all demonstrations. -->
+
 ---
 
 <!-- _class: light -->
@@ -159,5 +181,7 @@ Validate with `php -l` for each PHP file.
 3. Run LSP and compare both collections.
 4. Run ISP and confirm read-only access.
 5. Run DIP and compare array and JSON reports.
+
+<!-- Each demo provides observable evidence that the corresponding principle works. -->
 
 <!-- Placeholder: live terminal screenshot -->

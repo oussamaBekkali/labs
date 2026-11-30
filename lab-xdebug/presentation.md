@@ -27,8 +27,7 @@ style: |
 ## PHP Debugging with Xdebug and VS Code
 
 **Student:** oussama bekkali  
-**Supervisor:** [Name to complete]  
-**Author:** by oussama bekkali
+**Supervisor:** ES-SARRAJ Fouad
 
 ---
 
@@ -46,12 +45,12 @@ style: |
 
 ## Introduction & Technical Stack
 
-| Tool | Purpose |
-| --- | --- |
-| PHP 8.5.10 CLI | Runs PHP scripts |
-| Xdebug 3.5.3 | Connects a PHP process to the debugger |
+| Tool                     | Purpose                                |
+| ------------------------ | -------------------------------------- |
+| PHP 8.5.10 CLI           | Runs PHP scripts                       |
+| Xdebug 3.5.3             | Connects a PHP process to the debugger |
 | VS Code PHP Debug 1.40.2 | Breakpoints, variables, stack, console |
-| Root `launch.json` | Launches a file or listens for Xdebug |
+| Root `launch.json`       | Launches a file or listens for Xdebug  |
 
 ---
 
@@ -192,10 +191,10 @@ From `execution-flow/exemple.php`, step into `applyDiscount()` and inspect the c
 
 At `$discountAmount = $price * $rate;`, pause before the line executes:
 
-| Variable | Value |
-| --- | ---: |
+| Variable |   Value |
+| -------- | ------: |
 | `$price` | `80.00` |
-| `$rate` | `0.10` |
+| `$rate`  |  `0.10` |
 
 Step over the statement; `$discountAmount` becomes `8.00`. Step again to see `$finalPrice` become `72.00`.
 
