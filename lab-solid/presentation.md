@@ -8,180 +8,146 @@ author: oussama bekkali
 
 <!-- _class: lead -->
 
-# Discover the SOLID Principles
+# SRP — Single Responsibility Principle
 
-**Student:** Bekkali Oussama
+**Separate responsibilities**
+
+**Student:** Bekkali Oussama  
 **Supervisor:** ES-SARRAJ Fouad
 
-<!-- This lab demonstrates how SOLID principles improve maintainable PHP design. -->
-
 ---
-
-<!-- _class: light -->
 
 ## Presentation outline
 
-1. Technical stack
-2. SOLID definitions
-3. Project need
-4. Five demonstrations
-5. Implementation and demo
-
-<!-- This outline shows the journey from project context to executable principles. -->
-
----
-
-## Introduction & technical stack
-
-- **PHP 8.5.10 CLI** — executes standalone examples.
-- **Markdown** — documents tutorials and slides.
-- **Marp** — renders the presentation.
-- **No dependencies** — runs without Composer packages.
-
-> Domain objects are educational simulations, not application code.
-
-<!-- This stack keeps each SOLID example simple, local, and dependency-free. -->
+1. SRP definition
+2. Project context
+3. Problem
+4. Responsibilities
+5. PHP example
+6. Implementation and verification
 
 ---
 
-<!-- _class: light -->
+## Technical context
 
-## Definitions
+- **PHP 8.5.10 CLI** executes the example.
+- **Markdown** documents the lab.
+- **Marp** renders the presentation.
+- **No dependencies** are required.
 
-| Principle | Core idea                                   |
-| :-------- | :------------------------------------------ |
-| SRP       | One main responsibility                     |
-| OCP       | Extend behavior, avoid stable-code rewrites |
-| LSP       | Safe implementation substitution            |
-| ISP       | Small, focused interfaces                   |
-| DIP       | Depend on abstractions                      |
-
-SOLID is guidance, not an abstraction mandate.
-
-<!-- Each principle addresses a different risk in software design or evolution. -->
+> The task objects and records are educational simulations, not application code.
 
 ---
 
-## Problem and need
+## What is SRP?
 
-- Coupled task logic becomes harder to change and test.
-- Storage changes should not affect request handling or task rules.
-- New task exports should not require rewriting stable reporting.
-- Project context: `Developer`, `Task`, `TaskStatus`.
-<!--
-The project needs clear boundaries so task requirements can evolve independently. -->
+> A class should have one main responsibility.
 
-<!-- Placeholder: architecture diagram for HTTP -> business rules -> persistence -->
+- One main reason to change.
+- Separate business calculations from presentation.
+- Make changes easier to understand and test.
+
+In this lab, SRP is applied to task status reporting.
+
+---
+
+## Project context
+
+The software project management example uses:
+
+- `Task` — a simulated project task.
+- `TaskStatus` — represented by status strings.
+- Task summary — counts tasks by status.
+
+The reporting code has two distinct concerns:
+
+1. Count tasks.
+2. Format the report.
 
 ---
 
 <!-- _class: light -->
 
-## SRP — Separate responsibilities
+## Problem: mixed responsibilities
 
-```php
-$counts = $summary->countByStatus($tasks);
-echo $presenter->render($counts);
-```
-
-- Status counting and report formatting are separate.
-
-<!-- SRP gives each class one main reason to change. -->
-
-<!-- Placeholder: screenshot of SRP output -->
+- Counting and presentation are in the same class.
+- Changing the output format may require changing `Task`.
+- The summary behavior becomes harder to test independently.
+- Future changes can affect unrelated behavior and create regressions.
 
 ---
 
-## OCP — Extend with exporters
+## Future project problem solved by SRP
 
-```php
-interface TaskExporter
-{
-    public function export(array $tasks): string;
-}
-```
+As the project grows, new needs may require:
 
-- JSON and CSV implement the same contract.
-- Add CSV behavior without rewriting `TaskReportService`.
+- Additional task statuses.
+- A different summary format.
+- Report export to HTML or another channel.
+- Reuse of counting logic in another feature.
 
-<!-- OCP allows new export formats by extension rather than modification of stable code. -->
-
-<!-- Placeholder: exporter diagram -->
+SRP reduces the risk of one change breaking another responsibility.
+Each future change can focus on the class that owns that concern.
 
 ---
 
-<!-- _class: light -->
+## SRP solution
 
-## LSP — Substitute collections
+- `TaskStatusSummary` counts status values.
+- `TaskSummaryPresenter` formats the report.
+- `Task` stores educational task data.
 
-- Array and JSON collections implement `TaskCollection`.
-- `TaskListPrinter` uses either implementation.
-- Both return the same task shape and behavior.
-
-<!-- LSP ensures that replacing a collection does not surprise the caller. -->
-
-<!-- Placeholder: code or diagram for collection substitution -->
+Each class has a separate main responsibility.
 
 ---
 
-## ISP — Keep interfaces focused
+## Why SRP improves this design
 
-```php
-interface TaskReader
-{
-    public function findById(int $id): ?Task;
-}
-```
-
-- Reading is separate from saving and deleting.
-- A read-only dashboard depends only on `TaskReader`.
-
-<!-- ISP prevents clients from depending on operations they never use. -->
+- Counting is separate from output formatting.
+- Classes can be tested and reused independently.
+- Changes remain focused:
+  - status rules → summary class
+  - terminal format → presenter class
+- The code follows one responsibility principle rather than mixing concerns.
 
 ---
 
-<!-- _class: light -->
+## Running the SRP example
 
-## DIP — Inject the task abstraction
+From `lab-solid`:
 
-- `TaskStatusReport` depends on `TaskReader`.
-- Array and JSON-string adapters implement the contract.
-- Report logic remains unchanged when sources vary.
-
-<!-- DIP makes high-level report logic independent of concrete data sources. -->
-
-<!-- Placeholder: diagram of report -> TaskReader <- adapters -->
-
----
-
-## Quick Start
-
-```powershell
 php --version
-php hello-world.php
-php .\SRP\exemple.php
-php .\OCP\exemple.php
-php .\LSP\exemple.php
-php .\ISP\exemple.php
-php .\DIP\exemple.php
-```
+php .\SRP\example1.php
+php .\SRP\example2.php
 
-Validate with `php -l` for each PHP file.
+`example1.php` demonstrates the split responsibilities.
 
-<!-- Run these commands from `lab-solid` to validate the environment and all demonstrations. -->
+`example2.php` shows the same behavior without SRP.
 
 ---
 
 <!-- _class: light -->
 
-## Implementation / demo
+## Demo
 
-1. Run SRP and verify status counts.
-2. Run OCP and compare JSON and CSV output.
-3. Run LSP and compare both collections.
-4. Run ISP and confirm read-only access.
-5. Run DIP and compare array and JSON reports.
+1. Run the SRP example.
+2. Observe task counts by status.
+3. Compare counting logic with presentation logic.
+4. Add or change a task status.
+5. Verify that the summary remains correct.
 
-<!-- Each demo provides observable evidence that the corresponding principle works. -->
+<!-- Placeholder: terminal screenshot of the SRP result -->
 
-<!-- Placeholder: live terminal screenshot -->
+---
+
+## Expected output
+
+```text
+Task summary
+todo: 2
+in_progress: 1
+```
+
+- Two tasks have `todo` status.
+- One task has `in_progress` status.
+- The result demonstrates separate counting and presentation.
